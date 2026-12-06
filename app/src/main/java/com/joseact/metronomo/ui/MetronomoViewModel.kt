@@ -1,15 +1,27 @@
 package com.joseact.metronomo.ui
 
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.ViewModelProvider.AndroidViewModelFactory.Companion.APPLICATION_KEY
+import androidx.lifecycle.viewmodel.initializer
+import androidx.lifecycle.viewmodel.viewModelFactory
 import com.joseact.metronomo.engine.MetronomoEngine
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 
-class MetronomoViewModel : ViewModel() {
+class MetronomoViewModel (private val motor: MetronomoEngine): ViewModel() {
+
+    companion object {
+        val Factory = viewModelFactory {
+            initializer {
+                val application = this[APPLICATION_KEY]!!
+                val motor = MetronomoEngine(application)
+                MetronomoViewModel(motor)
+            }
+        }
+    }
     private val _estadoUi = MutableStateFlow(EstadoMetronomo())
     val estadoUi = _estadoUi.asStateFlow()
-    private val motor = MetronomoEngine()
 
     /**
      * Asegura que el nuevo valor del BPM quede en el rango definido en [EstadoMetronomo], valores
