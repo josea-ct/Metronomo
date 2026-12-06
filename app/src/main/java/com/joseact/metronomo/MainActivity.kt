@@ -13,6 +13,7 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -23,6 +24,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.viewmodel.compose.viewModel
+import com.joseact.metronomo.ui.EstadoMetronomo
+import com.joseact.metronomo.ui.MetronomoViewModel
+import com.joseact.metronomo.ui.PantallaMetronomo
 import com.joseact.metronomo.ui.theme.MetronomoTheme
 
 class MainActivity : ComponentActivity() {
@@ -37,32 +42,4 @@ class MainActivity : ComponentActivity() {
             }
         }
     }
-}
-
-@Composable
-fun PantallaMetronomo(modifier: Modifier = Modifier) {
-
-    var bpm by remember { mutableFloatStateOf(120f) }
-    var estaSonando by remember { mutableStateOf(false) }
-
-    Column(
-        modifier = modifier.fillMaxSize(),
-        verticalArrangement = Arrangement.spacedBy(24.dp, Alignment.CenterVertically),
-        horizontalAlignment = Alignment.CenterHorizontally
-    )
-    {
-        Text(bpm.toInt().toString(), fontSize = 64.sp)
-
-        Slider(
-            value = bpm,
-            onValueChange = {nuevoValor -> bpm = nuevoValor},
-            valueRange = 40f..240f,
-            modifier = Modifier.padding(horizontal = 32.dp)
-        )
-
-        Button(onClick = {estaSonando = !estaSonando}) {
-            Text(if (estaSonando) "Pausa" else "Play")
-        }
-    }
-
 }
