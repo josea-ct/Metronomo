@@ -10,6 +10,10 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.MutableSharedFlow
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.asSharedFlow
+import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlin.time.Duration.Companion.milliseconds
@@ -39,6 +43,10 @@ class MetronomoEngine (context: Context) {
     @Volatile
     private var bpmActual: Float = 120f
 
+    private val _pulsos = MutableSharedFlow<Long>(1)
+    val pulsos = _pulsos.asSharedFlow()
+    private var contadorPulsos = 0L
+
     /**
      * Controla el bucle de sonido del metrónomo.
      * Si el metrónomo ya está activo lo reinicia con el nuevo tempo.
@@ -47,6 +55,7 @@ class MetronomoEngine (context: Context) {
     fun iniciar(bpm: Float) {
         detener()
         bpmActual = bpm
+        contadorPulsos = 0L
 
         trabajoBucle = scope.launch {
             // Utiliza la prioridad urgente para evitar microcortes.
@@ -57,6 +66,9 @@ class MetronomoEngine (context: Context) {
 
             while (isActive) {
                 reproducirClick()
+
+                contadorPulsos++
+                _pulsos.tryEmit(contadorPulsos)
 
                 val intervaloMs = (60_000 / bpmActual).toLong()
                 siguienteSonido += intervaloMs

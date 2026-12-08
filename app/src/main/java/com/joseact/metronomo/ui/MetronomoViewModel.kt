@@ -23,6 +23,8 @@ class MetronomoViewModel (private val motor: MetronomoEngine): ViewModel() {
     private val _estadoUi = MutableStateFlow(EstadoMetronomo())
     val estadoUi = _estadoUi.asStateFlow()
 
+    val pulsos = motor.pulsos
+
     /**
      * Asegura que el nuevo valor del BPM quede en el rango definido en [EstadoMetronomo], valores
      * [EstadoMetronomo.BPM_MINIMO] y [EstadoMetronomo.BPM_MAXIMO]

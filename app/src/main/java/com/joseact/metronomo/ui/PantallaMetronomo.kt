@@ -1,30 +1,67 @@
 package com.joseact.metronomo.ui
 
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Button
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.TransformOrigin
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.joseact.metronomo.R
+import kotlinx.coroutines.flow.collectLatest
 
 @Composable
 fun PantallaMetronomo(modifier: Modifier = Modifier, viewModel: MetronomoViewModel = viewModel(factory = MetronomoViewModel.Factory)) {
     val estado by viewModel.estadoUi.collectAsState()
+
+    val anguloAguja = remember { Animatable(0f) }
+
+    // Lanza una co-rutina hija que escucha los pulsos y reinicia el bloque si cambia el estado de
+    // estaSonando
+    LaunchedEffect(estado.estaSonando) {
+        if (estado.estaSonando) {
+            viewModel.pulsos.collectLatest { numeroPulso ->
+                // Los pulsos pares se mueve a la izquierda y los impares a la derecha
+                val destino = if (numeroPulso % 2L == 1L) 30f else -30f
+                val duracionMs = (60_000f / estado.bpm).toInt()
+
+                anguloAguja.animateTo(
+                    targetValue = destino,
+                    animationSpec = tween (
+                        durationMillis = duracionMs,
+                        easing = FastOutSlowInEasing
+                    )
+                )
+
+
+
+            }
+        } else {
+            anguloAguja.animateTo(
+                targetValue = 0f,
+                animationSpec = tween(250)
+            )
+        }
+    }
 
     Column(
         modifier = modifier.fillMaxSize(),
@@ -44,7 +81,14 @@ fun PantallaMetronomo(modifier: Modifier = Modifier, viewModel: MetronomoViewMod
                 modifier = Modifier.fillMaxSize()
             )
             Box(
-                modifier = Modifier.fillMaxSize()
+                // Marcamos el punto desde el cual pivota la aguja (0.5f, 0.95f)
+                modifier =
+                    Modifier
+                        .fillMaxSize()
+                        .graphicsLayer {
+                            rotationZ = anguloAguja.value
+                            transformOrigin = TransformOrigin(pivotFractionX = 0.5f, pivotFractionY = 0.95f)
+                        }
             ) {
                 Image(
                     painter = painterResource(R.drawable.aguja),
