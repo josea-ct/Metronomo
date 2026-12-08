@@ -41,13 +41,18 @@ class MetronomoEngine (context: Context) {
 
     /**
      * Controla el bucle de sonido del metrónomo.
+     * Si el metrónomo ya está activo lo reinicia con el nuevo tempo.
+     * @param bpm Pulsos por minuto a los que sonará el metrónomo.
      */
-    fun iniciar(bpmInicial: Float) {
+    fun iniciar(bpm: Float) {
         detener()
-        bpmActual = bpmInicial
+        bpmActual = bpm
 
         trabajoBucle = scope.launch {
+            // Utiliza la prioridad urgente para evitar microcortes.
             Process.setThreadPriority(Process.THREAD_PRIORITY_URGENT_AUDIO)
+
+            // Usamos elapsedRealtime para evitar la acumulación de desfase al llamar a delay.
             var siguienteSonido = SystemClock.elapsedRealtime()
 
             while (isActive) {
