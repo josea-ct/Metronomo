@@ -56,9 +56,10 @@ class MetronomoEngine (context: Context) {
      * Si el metrónomo ya está activo lo reinicia con el nuevo tempo.
      * @param bpm Pulsos por minuto a los que sonará el metrónomo.
      */
-    fun iniciar(bpm: Float) {   // TODO: añadir parámetro de pulsosPorCompas
+    fun iniciar(bpm: Float, pulsosCompas: Int) {   // TODO: añadir parámetro de pulsosPorCompas
         detener()
         bpmActual = bpm
+        pulsosPorCompas = pulsosCompas
         contadorPulsos = 0L
         compas = 0
 

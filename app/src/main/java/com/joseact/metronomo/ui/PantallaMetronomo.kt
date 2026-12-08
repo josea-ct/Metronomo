@@ -13,6 +13,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
+import androidx.compose.material3.SegmentedButton
+import androidx.compose.material3.SegmentedButtonDefaults
+import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -36,6 +39,8 @@ fun PantallaMetronomo(modifier: Modifier = Modifier, viewModel: MetronomoViewMod
     val estado by viewModel.estadoUi.collectAsState()
 
     val anguloAguja = remember { Animatable(0f) }
+
+    val opcionesCompases = listOf(3, 4)
 
     // Lanza una co-rutina hija que escucha los pulsos y reinicia el bloque si cambia el estado de
     // estaSonando
@@ -118,6 +123,22 @@ fun PantallaMetronomo(modifier: Modifier = Modifier, viewModel: MetronomoViewMod
 
         Button(onClick = { viewModel.alternarPlayPausa() }) {
             Text(if (estado.estaSonando) "Pausa" else "Play")
+        }
+
+
+        SingleChoiceSegmentedButtonRow {
+            opcionesCompases.forEachIndexed { index, compas ->
+                SegmentedButton(
+                    selected = estado.pulsosPorCompas == compas,
+                    onClick = { viewModel.cambiarCompas(compas) },
+                    shape = SegmentedButtonDefaults.itemShape(
+                        index = index,
+                        count = opcionesCompases.size
+                    )
+                ) {
+                    Text("$compas/4")
+                }
+            }
         }
     }
 
