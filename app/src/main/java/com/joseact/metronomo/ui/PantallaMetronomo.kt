@@ -33,7 +33,10 @@ fun PantallaMetronomo(modifier: Modifier = Modifier, viewModel: MetronomoViewMod
     )
     {
         Box(
-            modifier = Modifier.fillMaxSize(0.75f).aspectRatio(400f / 600f)
+            modifier =
+                Modifier
+                    .fillMaxSize(0.65f) // Valor temporal
+                    .aspectRatio(400f / 600f)
         ) {
             Image(
                 painter = painterResource(R.drawable.cuerpo),
