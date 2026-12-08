@@ -1,8 +1,11 @@
 package com.joseact.metronomo.engine
 
-import android.media.AudioManager
-import android.media.ToneGenerator
+import android.content.Context
+import android.media.AudioAttributes
+import android.media.SoundPool
+import android.os.Process
 import android.os.SystemClock
+import com.joseact.metronomo.R
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -11,19 +14,45 @@ import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlin.time.Duration.Companion.milliseconds
 
-class MetronomoEngine {
-    private val generadorTonos = ToneGenerator(AudioManager.STREAM_MUSIC, 100)
+class MetronomoEngine (context: Context) {
     private val scope = CoroutineScope(Dispatchers.Default)
     private var trabajoBucle: Job? = null
+
+    private val audioAtributes =
+        AudioAttributes
+        .Builder()
+            .setUsage(AudioAttributes.USAGE_MEDIA)
+            .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
+            .build()
+
+    private val soundPool =
+        SoundPool
+            .Builder()
+            .setMaxStreams(2)
+            .setAudioAttributes(audioAtributes)
+            .build()
+
+    private val sonidoNormal: Int = soundPool.load(context, R.raw.metronomo_pulso_sin_acento, 1)
+    // TODO: incorporar acento
+    private val sonidoAcento: Int = soundPool.load(context, R.raw.metronomo_twing, 1)
 
     @Volatile
     private var bpmActual: Float = 120f
 
-    fun iniciar(bpmInicial: Float) {
+    /**
+     * Controla el bucle de sonido del metrónomo.
+     * Si el metrónomo ya está activo lo reinicia con el nuevo tempo.
+     * @param bpm Pulsos por minuto a los que sonará el metrónomo.
+     */
+    fun iniciar(bpm: Float) {
         detener()
-        bpmActual = bpmInicial
+        bpmActual = bpm
 
         trabajoBucle = scope.launch {
+            // Utiliza la prioridad urgente para evitar microcortes.
+            Process.setThreadPriority(Process.THREAD_PRIORITY_URGENT_AUDIO)
+
+            // Usamos elapsedRealtime para evitar la acumulación de desfase al llamar a delay.
             var siguienteSonido = SystemClock.elapsedRealtime()
 
             while (isActive) {
@@ -41,21 +70,33 @@ class MetronomoEngine {
         }
     }
 
+    /**
+     * Actualiza el BPM
+     */
     fun actualizarBpm(nuevoBpm: Float) {
         bpmActual = nuevoBpm
     }
 
+    /**
+     * Detiene el metrónomo.
+     */
     fun detener() {
         trabajoBucle?.cancel()
         trabajoBucle = null
     }
 
+    /**
+     * Reproduce un clikc
+     */
     private fun reproducirClick() {
-        generadorTonos.startTone(ToneGenerator.TONE_PROP_BEEP, 40)
+        soundPool.play(sonidoNormal, 0.5f, 0.5f, 1, 0, 1.0f)
     }
 
+    /**
+     * Detiene el metrónomo y libera recursos.
+     */
     fun liberarRecursos() {
         detener()
-        generadorTonos.release()
+        soundPool.release()
     }
 }

@@ -1,5 +1,6 @@
 package com.joseact.metronomo
 
+import android.media.AudioManager
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -41,5 +42,8 @@ class MainActivity : ComponentActivity() {
                 }
             }
         }
+
+        // Los botones físicos controlan el sonido
+        volumeControlStream = AudioManager.STREAM_MUSIC
     }
 }
