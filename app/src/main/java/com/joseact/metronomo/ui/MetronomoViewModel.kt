@@ -42,7 +42,7 @@ class MetronomoViewModel (private val motor: MetronomoEngine): ViewModel() {
         _estadoUi.update { it.copy(estaSonando = !it.estaSonando) }
 
         if (_estadoUi.value.estaSonando) {
-            motor.iniciar(_estadoUi.value.bpm)
+            motor.iniciar(_estadoUi.value.bpm, _estadoUi.value.pulsosPorCompas)
         } else {
             motor.detener()
         }
@@ -51,5 +51,13 @@ class MetronomoViewModel (private val motor: MetronomoEngine): ViewModel() {
     override fun onCleared() {
         super.onCleared()
         motor.liberarRecursos()
+    }
+
+    fun cambiarCompas(compas: Int) {
+        _estadoUi.update { it.copy(pulsosPorCompas = compas)}
+        motor.iniciar(_estadoUi.value.bpm, _estadoUi.value.pulsosPorCompas)
+        if (!_estadoUi.value.estaSonando) {
+            _estadoUi.update { it.copy(estaSonando = true) }
+        }
     }
 }

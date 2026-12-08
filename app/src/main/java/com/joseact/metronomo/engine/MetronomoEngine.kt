@@ -43,19 +43,25 @@ class MetronomoEngine (context: Context) {
     @Volatile
     private var bpmActual: Float = 120f
 
+    @Volatile
+    private var pulsosPorCompas: Int = 4
+
     private val _pulsos = MutableSharedFlow<Long>(1)
     val pulsos = _pulsos.asSharedFlow()
     private var contadorPulsos = 0L
+    private var compas = 0
 
     /**
      * Controla el bucle de sonido del metrónomo.
      * Si el metrónomo ya está activo lo reinicia con el nuevo tempo.
      * @param bpm Pulsos por minuto a los que sonará el metrónomo.
      */
-    fun iniciar(bpm: Float) {
+    fun iniciar(bpm: Float, pulsosCompas: Int) {   // TODO: añadir parámetro de pulsosPorCompas
         detener()
         bpmActual = bpm
+        pulsosPorCompas = pulsosCompas
         contadorPulsos = 0L
+        compas = 0
 
         trabajoBucle = scope.launch {
             // Utiliza la prioridad urgente para evitar microcortes.
@@ -65,9 +71,20 @@ class MetronomoEngine (context: Context) {
             var siguienteSonido = SystemClock.elapsedRealtime()
 
             while (isActive) {
-                reproducirClick()
 
+                if (compas >= pulsosPorCompas) {
+                    compas = 0
+                }
+
+                if (compas == 0) {
+                    reproducirAcento()
+                } else {
+                    reproducirClick()
+                }
+
+                compas++
                 contadorPulsos++
+
                 _pulsos.tryEmit(contadorPulsos)
 
                 val intervaloMs = (60_000 / bpmActual).toLong()
@@ -95,6 +112,7 @@ class MetronomoEngine (context: Context) {
     fun detener() {
         trabajoBucle?.cancel()
         trabajoBucle = null
+        compas = 0
     }
 
     /**
@@ -102,6 +120,10 @@ class MetronomoEngine (context: Context) {
      */
     private fun reproducirClick() {
         soundPool.play(sonidoNormal, 0.5f, 0.5f, 1, 0, 1.0f)
+    }
+
+    private fun reproducirAcento() {
+        soundPool.play(sonidoAcento,  0.5f, 0.5f, 1, 0, 1.0f)
     }
 
     /**
