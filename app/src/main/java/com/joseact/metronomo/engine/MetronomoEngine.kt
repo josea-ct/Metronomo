@@ -32,7 +32,7 @@ class MetronomoEngine (context: Context) {
             .setAudioAttributes(audioAtributes)
             .build()
 
-    private val sonidoNormal: Int = soundPool.load(context, R.raw.metronomo_clack_fadein, 1)
+    private val sonidoNormal: Int = soundPool.load(context, R.raw.metronomo_pulso_sin_acento, 1)
     // TODO: incorporar acento
     private val sonidoAcento: Int = soundPool.load(context, R.raw.metronomo_twing, 1)
 
