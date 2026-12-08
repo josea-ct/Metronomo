@@ -84,7 +84,7 @@ fun PantallaMetronomo(modifier: Modifier = Modifier, viewModel: MetronomoViewMod
                     .aspectRatio(400f / 600f)
         ) {
             Image(
-                painter = painterResource(R.drawable.cuerpo),
+                painter = painterResource(R.drawable.cuerpo_2),
                 contentDescription = "Cuerpo del metrónomo",
                 modifier = Modifier.fillMaxSize()
             )
@@ -99,13 +99,13 @@ fun PantallaMetronomo(modifier: Modifier = Modifier, viewModel: MetronomoViewMod
                         }
             ) {
                 Image(
-                    painter = painterResource(R.drawable.aguja),
+                    painter = painterResource(R.drawable.aguja_2),
                     contentDescription = "Aguja del metrónomo",
                     modifier = Modifier.fillMaxSize()
                 )
 
                 Image(
-                    painter = painterResource(R.drawable.peso_modificado),
+                    painter = painterResource(R.drawable.peso_2),
                     contentDescription = "Peso del metrónomo",
                     modifier = Modifier.fillMaxSize()
                 )
