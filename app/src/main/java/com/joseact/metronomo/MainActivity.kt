@@ -43,7 +43,7 @@ class MainActivity : ComponentActivity() {
             }
         }
 
-        // Los botones físicos controlan el sonid
+        // Los botones físicos controlan el sonido
         volumeControlStream = AudioManager.STREAM_MUSIC
     }
 }
