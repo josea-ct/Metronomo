@@ -71,19 +71,24 @@ class MetronomoEngine (context: Context) {
             var siguienteSonido = SystemClock.elapsedRealtime()
 
             while (isActive) {
-
-                if (compas >= pulsosPorCompas) {
-                    compas = 0
-                }
-
-                if (compas == 0) {
-                    reproducirAcento()
-                } else {
+                if (pulsosPorCompas == -1) {
                     reproducirClick()
+                } else {
+                    if (compas >= pulsosPorCompas) {
+                        compas = 0
+                    }
+
+                    if (compas == 0) {
+                        reproducirAcento()
+                    } else {
+                        reproducirClick()
+                    }
+
+                    compas++
                 }
 
-                compas++
                 contadorPulsos++
+
 
                 _pulsos.tryEmit(contadorPulsos)
 

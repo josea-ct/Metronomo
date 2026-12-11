@@ -40,7 +40,7 @@ fun PantallaMetronomo(modifier: Modifier = Modifier, viewModel: MetronomoViewMod
 
     val anguloAguja = remember { Animatable(0f) }
 
-    val opcionesCompases = listOf(3, 4)
+    val opcionesCompases = listOf(-1, 3, 4)
 
     // Lanza una co-rutina hija que escucha los pulsos y reinicia el bloque si cambia el estado de
     // estaSonando
@@ -136,7 +136,7 @@ fun PantallaMetronomo(modifier: Modifier = Modifier, viewModel: MetronomoViewMod
                         count = opcionesCompases.size
                     )
                 ) {
-                    Text("$compas/4")
+                    if (compas == -1) Text("Sin acento") else Text("$compas/4")
                 }
             }
         }
