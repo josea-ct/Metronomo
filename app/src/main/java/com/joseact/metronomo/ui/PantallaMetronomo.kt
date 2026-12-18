@@ -13,7 +13,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
@@ -25,7 +24,6 @@ import androidx.compose.material3.SegmentedButton
 import androidx.compose.material3.SegmentedButtonDefaults
 import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Slider
-import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -34,12 +32,10 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.LineHeightStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -49,9 +45,13 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Pause
 import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.ui.graphics.ColorFilter
+import com.joseact.metronomo.ui.theme.Handmade
 
 @Composable
-fun PantallaMetronomo(modifier: Modifier = Modifier, viewModel: MetronomoViewModel = viewModel(factory = MetronomoViewModel.Factory)) {
+fun PantallaMetronomo(
+    modifier: Modifier = Modifier,
+    viewModel: MetronomoViewModel = viewModel(factory = MetronomoViewModel.Factory)
+) {
     val estado by viewModel.estadoUi.collectAsState()
 
     val anguloAguja = remember { Animatable(0f) }
@@ -60,7 +60,7 @@ fun PantallaMetronomo(modifier: Modifier = Modifier, viewModel: MetronomoViewMod
 
     // Comprobamos si el sistema está en modo oscuro para aplicar el tinte blanco
     val estaModoNoche = isSystemInDarkTheme()
-    val tinteOscuro = if (estaModoNoche) ColorFilter.tint(Color.White) else null
+    val tinteOscuro = if (estaModoNoche) ColorFilter.tint(Handmade) else null
 
     // Lanza una co-rutina hija que escucha los pulsos y reinicia el bloque si cambia el estado de
     // estaSonando
@@ -73,12 +73,11 @@ fun PantallaMetronomo(modifier: Modifier = Modifier, viewModel: MetronomoViewMod
 
                 anguloAguja.animateTo(
                     targetValue = destino,
-                    animationSpec = tween (
+                    animationSpec = tween(
                         durationMillis = duracionMs,
                         easing = FastOutSlowInEasing
                     )
                 )
-
 
 
             }
@@ -91,7 +90,8 @@ fun PantallaMetronomo(modifier: Modifier = Modifier, viewModel: MetronomoViewMod
     }
 
     Column(
-        modifier = modifier.fillMaxSize()
+        modifier = modifier
+            .fillMaxSize()
             .verticalScroll(rememberScrollState()),
         verticalArrangement = Arrangement.spacedBy(0.dp, Alignment.CenterVertically),
         horizontalAlignment = Alignment.CenterHorizontally
@@ -117,7 +117,7 @@ fun PantallaMetronomo(modifier: Modifier = Modifier, viewModel: MetronomoViewMod
         Box(
             modifier =
                 Modifier
-                    .fillMaxSize(1f) // Valor temporal
+                    .fillMaxSize(0.95f) // Valor temporal
                     .aspectRatio(400f / 600f),
             contentAlignment = Alignment.Center
         ) {
@@ -144,7 +144,8 @@ fun PantallaMetronomo(modifier: Modifier = Modifier, viewModel: MetronomoViewMod
                         .fillMaxSize()
                         .graphicsLayer {
                             rotationZ = anguloAguja.value
-                            transformOrigin = TransformOrigin(pivotFractionX = 0.5f, pivotFractionY = 0.95f)
+                            transformOrigin =
+                                TransformOrigin(pivotFractionX = 0.5f, pivotFractionY = 0.95f)
                         }
             ) {
                 Image(
@@ -164,12 +165,14 @@ fun PantallaMetronomo(modifier: Modifier = Modifier, viewModel: MetronomoViewMod
         }
 
 
-        Row (
-            modifier = Modifier.fillMaxWidth().padding(
-                horizontal = 25.dp,
-                vertical = 10.dp
-            )
-        ){
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(
+                    horizontal = 25.dp,
+                    vertical = 10.dp
+                )
+        ) {
             Button(onClick = { viewModel.decrementarBpmEnUno() }) {
                 Text("−", fontSize = 30.sp)
             }
@@ -178,7 +181,9 @@ fun PantallaMetronomo(modifier: Modifier = Modifier, viewModel: MetronomoViewMod
                 value = estado.bpm,
                 onValueChange = { nuevoValor -> viewModel.cambiarBpm(nuevoValor) },
                 valueRange = EstadoMetronomo.BPM_MINIMO..EstadoMetronomo.BPM_MAXIMO,
-                modifier = Modifier.padding(horizontal = 10.dp).weight(1f)
+                modifier = Modifier
+                    .padding(horizontal = 10.dp)
+                    .weight(1f)
             )
 
             Button(onClick = { viewModel.incrementarBpmEnUno() }) {

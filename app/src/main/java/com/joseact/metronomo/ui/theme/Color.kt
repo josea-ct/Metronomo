@@ -17,6 +17,11 @@ val AgedPine = Color(0xFF364035)
 val GrapeLeaves = Color(0xFF57604B)
 val Rebeca = Color(0xFF858585)
 
+val Sinister = Color(0xFF11110D)
+val ShoeWax = Color(0xFF2C2B29)
+val SturgisGrey = Color(0xFF58534E)
+val Handmade = Color(0xFF7F735F)
+
 // Modo claro
 val Ivory = Color(0xFFF3F1EC)
 val Moss = Color(0xFFB6B8AB)

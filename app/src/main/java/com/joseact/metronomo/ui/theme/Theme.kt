@@ -11,13 +11,29 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.platform.LocalContext
 
 private val DarkColorScheme = darkColorScheme(
+    /*
+
+
     primary = GrapeLeaves,
     secondary = AgedPine,
     tertiary = GreyWerewolf,
     background = GlimpseIntoSpace,
+    onBackground = GrapeLeaves,
+    onSurface = GrapeLeaves,
     secondaryContainer = AgedPine,
     onPrimary = GlimpseIntoSpace,    // texto botones
     onSecondaryContainer = ShadowWarrior  // texto botones compases
+         */
+
+
+    primary = Handmade,
+    secondary = SturgisGrey,
+    background = Sinister,
+    onBackground = Handmade,
+    onSurface = Handmade,
+    secondaryContainer = ShoeWax,
+    onPrimary = ShoeWax,
+    onSecondaryContainer = Handmade
 )
 
 private val LightColorScheme = lightColorScheme(
