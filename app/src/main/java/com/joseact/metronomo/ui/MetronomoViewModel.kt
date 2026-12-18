@@ -26,6 +26,28 @@ class MetronomoViewModel (private val motor: MetronomoEngine): ViewModel() {
     val pulsos = motor.pulsos
 
     /**
+     * Incrementa los BPM en uno siempre que esté en el rango comprendido entre
+     * [EstadoMetronomo.BPM_MAXIMO] y [EstadoMetronomo.BPM_MINIMO]
+     */
+    fun incrementarBpmEnUno() {
+        val bpmIncrementado = estadoUi.value.bpm + 1
+        val bpmSeguro =
+            bpmIncrementado.coerceIn(EstadoMetronomo.BPM_MINIMO, EstadoMetronomo.BPM_MAXIMO)
+        _estadoUi.update { it.copy(bpm = bpmSeguro) }
+        motor.actualizarBpm(bpmSeguro)
+    }
+    /**
+     * Decrementa los BPM en uno siempre que esté en el rango comprendido entre
+     * [EstadoMetronomo.BPM_MAXIMO] y [EstadoMetronomo.BPM_MINIMO]
+     */
+    fun decrementarBpmEnUno() {
+        val bpmDecrementado = estadoUi.value.bpm - 1
+        val bpmSeguro =
+            bpmDecrementado.coerceIn(EstadoMetronomo.BPM_MINIMO, EstadoMetronomo.BPM_MAXIMO)
+        _estadoUi.update { it.copy(bpm = bpmSeguro) }
+        motor.actualizarBpm(bpmSeguro)
+    }
+    /**
      * Asegura que el nuevo valor del BPM quede en el rango definido en [EstadoMetronomo], valores
      * [EstadoMetronomo.BPM_MINIMO] y [EstadoMetronomo.BPM_MAXIMO]
      */
