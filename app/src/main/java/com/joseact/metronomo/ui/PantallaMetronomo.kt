@@ -7,8 +7,10 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -28,6 +30,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.style.LineHeightStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -113,13 +116,25 @@ fun PantallaMetronomo(modifier: Modifier = Modifier, viewModel: MetronomoViewMod
         }
 
         Text(estado.bpm.toInt().toString(), fontSize = 64.sp)
+        Row (
+            modifier = Modifier.fillMaxWidth().padding(10.dp)
+        ){
+            Button(onClick = { viewModel.decrementarBpmEnUno() }) {
+                Text("-")
+            }
 
-        Slider(
-            value = estado.bpm,
-            onValueChange = { nuevoValor -> viewModel.cambiarBpm(nuevoValor) },
-            valueRange = EstadoMetronomo.BPM_MINIMO..EstadoMetronomo.BPM_MAXIMO,
-            modifier = Modifier.padding(horizontal = 32.dp)
-        )
+            Slider(
+                value = estado.bpm,
+                onValueChange = { nuevoValor -> viewModel.cambiarBpm(nuevoValor) },
+                valueRange = EstadoMetronomo.BPM_MINIMO..EstadoMetronomo.BPM_MAXIMO,
+                modifier = Modifier.padding(horizontal = 10.dp).weight(1f)
+            )
+
+            Button(onClick = { viewModel.incrementarBpmEnUno() }) {
+                Text("+")
+            }
+        }
+
 
         Button(onClick = { viewModel.alternarPlayPausa() }) {
             Text(if (estado.estaSonando) "Pausa" else "Play")
