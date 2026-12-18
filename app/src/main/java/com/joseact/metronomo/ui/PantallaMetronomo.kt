@@ -30,6 +30,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.LineHeightStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -84,13 +85,24 @@ fun PantallaMetronomo(modifier: Modifier = Modifier, viewModel: MetronomoViewMod
             modifier =
                 Modifier
                     .fillMaxSize(1f) // Valor temporal
-                    .aspectRatio(400f / 600f)
+                    .aspectRatio(400f / 600f),
+            contentAlignment = Alignment.Center
         ) {
             Image(
                 painter = painterResource(R.drawable.cuerpo_2),
                 contentDescription = "Cuerpo del metrónomo",
                 modifier = Modifier.fillMaxSize()
             )
+
+            Text(
+                text = estado.bpm.toInt().toString(),
+                fontSize = 64.sp,
+                fontWeight = FontWeight.Bold,
+                modifier = Modifier
+                    .align(Alignment.BottomCenter)
+                    .padding(bottom = 60.dp) // Ajusta según la altura de la base en cuerpo_2
+            )
+
             Box(
                 // Marcamos el punto desde el cual pivota la aguja (0.5f, 0.95f)
                 modifier =
@@ -115,7 +127,7 @@ fun PantallaMetronomo(modifier: Modifier = Modifier, viewModel: MetronomoViewMod
             }
         }
 
-        Text(estado.bpm.toInt().toString(), fontSize = 64.sp)
+
         Row (
             modifier = Modifier.fillMaxWidth().padding(10.dp)
         ){
