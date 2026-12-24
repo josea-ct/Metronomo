@@ -4,8 +4,7 @@ Sencilla y nace para suplir una necesidad, y es que no encuentro ninguna app
 en móvil que no tenga anuncios, por tanto, he desarrollado una propia.
 
 ## Visual: 
-![Aplicación en tema claro](docs/metronomo-tema-claro.png)
-![Aplicación en tema oscuro](docs/metronomo-tema-oscuro.png)
+<img src="docs/metronomo-tema-claro.png" width="260"> <img src="docs/metronomo-tema-oscuro.png" width="260">
 
 La aplicación cuenta con una interfaz muy simple, en constante cambio y mejora.
 Por el momento, hay cinco partes principales: 
@@ -22,8 +21,8 @@ Para la parte visual utiliza Jetpack Compose.
 La arquitectura del proyecto sigue un modelo MVVM, separado en:  
 
 
-    - engine (lógica) 
-    - ui (pantallas y VM)
+- engine (lógica) 
+- ui (pantallas y VM)
 
 ### Lógica: 
 Utiliza SoundPool para reproducir los sonidos.
