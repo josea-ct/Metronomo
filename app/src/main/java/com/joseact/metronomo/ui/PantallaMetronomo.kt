@@ -204,7 +204,6 @@ fun PantallaMetronomo(
                     .size(32.dp)
             )
         }
-
     }
 
 }
