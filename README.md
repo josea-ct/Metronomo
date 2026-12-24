@@ -4,7 +4,10 @@ Sencilla y nace para suplir una necesidad, y es que no encuentro ninguna app
 en móvil que no tenga anuncios, por tanto, he desarrollado una propia.
 
 ## Visual: 
-<img src="docs/metronomo-tema-claro.png" width="260"> <img src="docs/metronomo-tema-oscuro.png" width="260">
+| Tema claro | | Tema oscuro |
+| :---: | :---: | :---: |
+| <img src="docs/metronomo-tema-claro.png" width="260" alt="Aplicación en tema claro"> | &nbsp;&nbsp;&nbsp;&nbsp; | <img src="docs/metronomo-tema-oscuro.png" width="260" alt="Aplicación en tema oscuro"> |
+
 
 La aplicación cuenta con una interfaz muy simple, en constante cambio y mejora.
 Por el momento, hay cinco partes principales: 
